@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cafee Clifton — Admin Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0f1115; color: #f5f5f5; padding: 16px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #262a33; }
+    h1 { color: #f59e0b; font-size: 20px; }
+    .login-box, .panel { max-width: 720px; margin: 0 auto 20px; background: #1a1d24; padding: 20px; border-radius: 12px; border: 1px solid #2c313c; }
+    .login-box { max-width: 360px; margin-top: 60px; }
+    input, select { width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #374151; background: #0f1115; color: #fff; }
+    button { background: #f59e0b; color: #111; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+    .btn-sec { background: #374151; color: #fff; }
+    .btn-del { background: #dc2626; color: #fff; }
+    .menu-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #2c313c; }
+  </style>
+</head>
+<body>
+  <div id="login-view" class="login-box" style="display:none;">
+    <h1 style="margin-bottom:14px;">Admin Login</h1>
+    <input type="email" id="email" placeholder="Admin Email" />
+    <input type="password" id="password" placeholder="Password" />
+    <button style="width:100%;" onclick="login()">Sign In</button>
+    <p id="login-err" style="color:#ef4444; font-size:13px; margin-top:8px;"></p>
+  </div>
+  <div id="app-view" style="display:none;">
+    <header style="max-width:720px; margin:0 auto 16px;">
+      <h1>Cafee Clifton Admin</h1>
+      <button class="btn-sec" onclick="logout()">Logout</button>
+    </header>
+    <div class="panel">
+      <h2 style="margin-bottom:12px; font-size:16px;">Add Menu Item</h2>
+      <input type="text" id="item-name" placeholder="Item Name (e.g. Beef Daal Bun Kabab)" />
+      <select id="item-cat">
+        <option value="bun-kababs">Bun Kababs</option>
+        <option value="kachori-sides">Kachori & Sides</option>
+        <option value="drinks">Drinks</option>
+      </select>
+      <input type="number" id="item-price" placeholder="Price (Rs.)" />
+      <button onclick="addItem()">Add Item</button>
+      <p id="admin-err" style="color:#ef4444; font-size:13px; margin-top:8px;"></p>
+    </div>
+    <div class="panel">
+      <h2 style="margin-bottom:12px; font-size:16px;">Current Menu</h2>
+      <div id="menu-list"></div>
+    </div>
+  </div>
+  <script src="./supabase-client.js"></script>
+  <script>
+    async function init() {
+      const session = await CliftonDB.getSession();
+      if (session) showApp(); else document.getElementById('login-view').style.display = 'block';
+    }
+    async function login() {
+      try { await CliftonDB.signIn(document.getElementById('email').value, document.getElementById('password').value); showApp(); }
+      catch (e) { document.getElementById('login-err').textContent = e.message; }
+    }
+    async function logout() { await CliftonDB.signOut(); location.reload(); }
+    function showApp() { document.getElementById('login-view').style.display = 'none'; document.getElementById('app-view').style.display = 'block'; loadMenu(); }
+    async function loadMenu() {
+      const list = document.getElementById('menu-list');
+      const errEl = document.getElementById('admin-err');
+      errEl.textContent = '';
+      try {
+        const items = await CliftonDB.getMenu();
+        if (!items.length) { list.innerHTML = '<p style="color:#9ca3af;">No items in Supabase yet (website shows default menu).</p>'; return; }
+        list.innerHTML = items.map(i => `
+          <div class="menu-row">
+            <div><strong>${i.name}</strong> <span style="color:#9ca3af; font-size:12px;">(${i.category})</span><div style="color:#f59e0b; font-size:14px;">Rs. ${i.price}</div></div>
+            <button class="btn-del" onclick="removeItem('${i.id}')">Delete</button>
+          </div>
+        `).join('');
+      } catch (e) {
+        errEl.textContent = 'Menu load error: ' + (e.message || e);
+      }
+    }
+    async function addItem() {
+      const name = document.getElementById('item-name').value.trim();
+      const category = document.getElementById('item-cat').value;
+      const price = Number(document.getElementById('item-price').value);
+      const errEl = document.getElementById('admin-err');
+      errEl.textContent = '';
+      if (!name || !price) { errEl.textContent = 'Name aur price daalein'; return; }
+      try {
+        await CliftonDB.addMenuItem({ name, category, price, available: true });
+        document.getElementById('item-name').value = '';
+        document.getElementById('item-price').value = '';
+        loadMenu();
+      } catch (e) {
+        errEl.textContent = 'Add item error: ' + (e.message || e);
+      }
+    }
+    async function removeItem(id) {
+      try { await CliftonDB.deleteMenuItem(id); loadMenu(); }
+      catch (e) { document.getElementById('admin-err').textContent = 'Delete error: ' + (e.message || e); }
+    }
+    init();
+  </script>
+</body>
+</html>

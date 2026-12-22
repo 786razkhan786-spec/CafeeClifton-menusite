@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cafee Clifton — Kitchen Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0f1115; color: #f5f5f5; padding: 16px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #262a33; }
+    h1 { color: #f59e0b; font-size: 20px; }
+    .login-box { max-width: 360px; margin: 60px auto; background: #1a1d24; padding: 24px; border-radius: 12px; border: 1px solid #2c313c; }
+    input { width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #374151; background: #0f1115; color: #fff; }
+    button { background: #f59e0b; color: #111; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+    .btn-sec { background: #374151; color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .order-card { background: #1a1d24; border: 1px solid #2c313c; border-radius: 12px; padding: 14px; }
+    .order-head { display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .badge { padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; background: #374151; }
+    .badge.pending { background: #d97706; color: #111; }
+    .badge.preparing { background: #2563eb; color: #fff; }
+    .badge.ready { background: #059669; color: #fff; }
+    .meta { font-size: 13px; color: #9ca3af; line-height: 1.5; }
+    .items { margin: 10px 0; font-size: 14px; color: #d1d5db; border-top: 1px solid #2c313c; padding-top: 8px; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .actions button { flex: 1; font-size: 12px; padding: 7px 10px; }
+  </style>
+</head>
+<body>
+  <div id="login-view" class="login-box" style="display:none;">
+    <h1 style="margin-bottom:14px;">Kitchen Login</h1>
+    <input type="email" id="email" placeholder="Staff Email" />
+    <input type="password" id="password" placeholder="Password" />
+    <button style="width:100%;" onclick="login()">Sign In</button>
+    <p id="login-err" style="color:#ef4444; font-size:13px; margin-top:8px;"></p>
+  </div>
+  <div id="app-view" style="display:none;">
+    <header>
+      <h1>Kitchen Live Orders</h1>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-sec" onclick="loadOrders()">Refresh</button>
+        <button class="btn-sec" onclick="logout()">Logout</button>
+      </div>
+    </header>
+    <p id="app-err" style="color:#ef4444; font-size:13px; margin-bottom:10px;"></p>
+    <div id="orders-grid" class="grid"></div>
+  </div>
+  <script src="./supabase-client.js"></script>
+  <script>
+    async function init() {
+      const session = await CliftonDB.getSession();
+      if (session) showApp(); else document.getElementById('login-view').style.display = 'block';
+    }
+    async function login() {
+      try {
+        await CliftonDB.signIn(document.getElementById('email').value, document.getElementById('password').value);
+        showApp();
+      } catch (e) { document.getElementById('login-err').textContent = e.message; }
+    }
+    async function logout() { await CliftonDB.signOut(); location.reload(); }
+    function showApp() {
+      document.getElementById('login-view').style.display = 'none';
+      document.getElementById('app-view').style.display = 'block';
+      loadOrders();
+      CliftonDB.subscribeOrders(() => loadOrders());
+    }
+    async function loadOrders() {
+      const grid = document.getElementById('orders-grid');
+      const errEl = document.getElementById('app-err');
+      errEl.textContent = '';
+      try {
+        const orders = await CliftonDB.getOrders();
+        if (!orders.length) { grid.innerHTML = '<p style="color:#9ca3af;">No orders yet.</p>'; return; }
+        grid.innerHTML = orders.map(o => `
+          <div class="order-card">
+            <div class="order-head">
+              <strong>${o.order_code} (${o.mode})</strong>
+              <span class="badge ${o.status}">${o.status}</span>
+            </div>
+            <div class="meta">
+              ${o.token_or_table ? '<div><strong>Token #:</strong> ' + o.token_or_table + '</div>' : ''}
+              ${o.customer_name ? '<div><strong>Customer:</strong> ' + o.customer_name + '</div>' : ''}
+              ${o.phone ? '<div><strong>Phone:</strong> ' + o.phone + '</div>' : ''}
+              ${o.address ? '<div><strong>Address:</strong> ' + o.address + '</div>' : ''}
+            </div>
+            <div class="items">${(o.items || []).map(i => `<div>${i.qty}× ${i.name} — Rs. ${i.price * i.qty}</div>`).join('')}</div>
+            <div style="font-weight:700; color:#f59e0b;">Total: Rs. ${o.total}</div>
+            <div class="actions">
+              <button onclick="setStatus('${o.id}', 'preparing')">Preparing</button>
+              <button style="background:#10b981; color:#fff;" onclick="setStatus('${o.id}', 'ready')">Ready</button>
+              <button class="btn-sec" onclick="setStatus('${o.id}', 'completed')">Done</button>
+            </div>
+          </div>
+        `).join('');
+      } catch (e) {
+        errEl.textContent = 'Orders load error: ' + (e.message || e);
+      }
+    }
+    async function setStatus(id, status) {
+      try {
+        await CliftonDB.updateOrderStatus(id, status);
+        loadOrders();
+      } catch (e) {
+        document.getElementById('app-err').textContent = 'Status update error: ' + (e.message || e);
+      }
+    }
+    init();
+  </script>
+</body>
+</html>

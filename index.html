@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cafee Clifton — The Authentic Taste of Karachi Now in Lahore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700;1,800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            clifton: {
+              orange: '#FF6A00',
+              orangeDeep: '#E05800',
+              cream: '#FAF4EC',
+              offwhite: '#FFFDF9',
+              choco: '#2A1810',
+              espresso: '#1B0F0A',
+              muted: '#6E5346',
+              sand: '#EFE3D3',
+            }
+          },
+          fontFamily: {
+            serif: ['Poppins', 'system-ui', 'sans-serif'],
+            display: ['Poppins', 'system-ui', 'sans-serif'],
+            sans: ['Poppins', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --clifton-orange: #FF6A00;
+      --clifton-orange-deep: #E05800;
+      --clifton-cream: #FAF4EC;
+      --clifton-offwhite: #FFFDF9;
+      --clifton-choco: #2A1810;
+      --clifton-espresso: #1B0F0A;
+      --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    body {
+      background-color: var(--clifton-offwhite);
+      color: var(--clifton-choco);
+      font-family: 'Poppins', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle editorial grain overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.03;
+      background-image: radial-gradient(#2A1810 0.7px, transparent 0.7px);
+      background-size: 16px 16px;
+    }
+
+    /* Scroll progress bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #FF6A00, #FF9E44);
+      z-index: 80;
+      transition: width 80ms linear;
+    }
+
+    /* GPU-composited reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 650ms var(--ease-out-expo), transform 650ms var(--ease-out-expo);
+      will-change: transform, opacity;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.94) translateY(20px);
+      transition: opacity 700ms var(--ease-out-expo), transform 700ms var(--ease-out-expo);
+      will-change: transform, opacity;
+    }
+    .reveal-scale.is-visible {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Hero masked line animation */
+    .hero-line-wrap {
+      overflow: hidden;
+      display: block;
+    }
+    .hero-line {
+      display: block;
+      transform: translateY(105%);
+      opacity: 0;
+      animation: heroSlideUp 780ms var(--ease-out-expo) forwards;
+    }
+    .hero-line-2 { animation-delay: 110ms; }
+    .hero-line-3 { animation-delay: 220ms; }
+    @keyframes heroSlideUp {
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Subtle floating badge */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+    .float-slow {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    /* Infinite marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Horizontal Showcase Scrollbar Hide */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Arch and sculpted editorial image masks */
+    .arch-frame {
+      border-radius: 220px 220px 28px 28px;
+    }
+    .pill-frame {
+      border-radius: 36px;
+    }
+
+    /* Food card hover motion */
+    .dish-card {
+      transition: transform 260ms var(--ease-out-expo), box-shadow 260ms var(--ease-out-expo);
+    }
+    .dish-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 50px -16px rgba(42, 24, 16, 0.16);
+    }
+    .dish-card img {
+      transition: transform 520ms var(--ease-out-expo);
+    }
+    .dish-card:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Cart drawer spring transition */
+    #cart-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 280ms var(--ease-out-expo);
+    }
+    #cart-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #cart-drawer {
+      transform: translateX(100%);
+      transition: transform 340ms var(--ease-out-expo);
+    }
+    #cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    /* Cart badge bounce */
+    @keyframes badgePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.38); }
+      100% { transform: scale(1); }
+    }
+    .badge-pop {
+      animation: badgePop 320ms var(--ease-spring);
+    }
+
+    /* Menu filter transition */
+    .menu-item-enter {
+      animation: cardFadeIn 340ms var(--ease-out-expo) both;
+    }
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* QR Scanner animated laser */
+    @keyframes qrScanLine {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(196px); }
+    }
+    .qr-laser {
+      animation: qrScanLine 2.4s ease-in-out infinite;
+    }
+
+    /* Accessible focus rings */
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2.5px solid #FF6A00;
+      outline-offset: 2px;
+    }
+
+    /* Reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal, .reveal-scale, .hero-line {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-client.js"></script>
+</head>
+<body class="bg-clifton-offwhite text-clifton-choco selection:bg-clifton-orange selection:text-white">
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed top-20 right-4 z-[95] flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+  <!-- Sticky Editorial Navigation -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-clifton-offwhite/85 backdrop-blur-md border-b border-clifton-choco/10">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4" aria-label="Main Navigation">
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-clifton-orange/30 bg-white shadow-sm group-hover:scale-105 transition-transform">
+          <img src="assets/images/logo.jpg" alt="Cafee Clifton Logo" class="w-full h-full object-cover" />
+        </div>
+        <div class="leading-tight">
+          <span class="block font-display font-extrabold text-base sm:text-lg tracking-tight text-clifton-choco">CAFEE CLIFTON</span>
+          <span class="block text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-clifton-orange">Karachi &rarr; Lahore</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links (4 clean items) -->
+      <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-clifton-choco/80">
+        <a href="#showcase" class="hover:text-clifton-orange transition-colors">The Tawa Edit</a>
+        <a href="#menu" class="hover:text-clifton-orange transition-colors">Menu</a>
+        <a href="#story" class="hover:text-clifton-orange transition-colors">Our Story</a>
+        <a href="#visit" class="hover:text-clifton-orange transition-colors">Visit Gulberg</a>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Quick Order Mode Switcher (Desktop) -->
+        <div class="hidden sm:flex items-center bg-clifton-cream border border-clifton-choco/10 rounded-full p-1 text-xs font-bold">
+          <button type="button" data-mode-switch="dine-in" class="mode-pill px-3 py-1.5 rounded-full transition-all duration-200 min-h-[32px]">Dine-In</button>
+          <button type="button" data-mode-switch="delivery" class="mode-pill px-3 py-1.5 rounded-full transition-all duration-200 min-h-[32px]">Delivery</button>
+        </div>
+
+        <!-- Quick QR Scanner Button -->
+        <button id="header-qr-btn" type="button" aria-label="Open QR Code Scanner" class="inline-flex items-center justify-center gap-1.5 bg-clifton-cream hover:bg-clifton-orange hover:text-white text-clifton-choco border border-clifton-choco/15 px-3 sm:px-3.5 py-2.5 rounded-full text-xs font-bold transition-colors min-h-[44px] min-w-[44px]">
+          <i data-lucide="scan-line" class="w-4 h-4 text-clifton-orange group-hover:text-white"></i>
+          <span class="hidden lg:inline">Scan QR</span>
+        </button>
+
+        <!-- Animated Cart Button -->
+        <button id="open-cart-btn" type="button" aria-label="Open Order Cart" class="relative inline-flex items-center gap-2 bg-clifton-choco hover:bg-clifton-orange text-clifton-offwhite px-4 py-2.5 rounded-full text-sm font-bold transition-colors duration-200 shadow-md min-h-[44px]">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Order</span>
+          <span id="nav-cart-count" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-clifton-orange text-white text-xs font-extrabold">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-nav-toggle" type="button" aria-label="Toggle Menu" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-clifton-cream text-clifton-choco border border-clifton-choco/10">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobile-nav-panel" class="hidden md:hidden bg-clifton-offwhite border-t border-clifton-choco/10 px-4 pt-3 pb-5 shadow-xl">
+      <div class="flex flex-col gap-1 text-base font-bold">
+        <a href="#showcase" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-clifton-cream">The Tawa Edit</a>
+        <a href="#menu" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-clifton-cream">Full Menu</a>
+        <a href="#story" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-clifton-cream">Our Story</a>
+        <a href="#visit" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-clifton-cream">Visit Raja Center</a>
+      </div>
+      <div class="mt-3 pt-3 border-t border-clifton-choco/10 flex items-center gap-2">
+        <button type="button" data-mode-switch="dine-in" class="mode-pill flex-1 py-2.5 rounded-full text-xs font-bold border border-clifton-choco/15 min-h-[44px]">Dine-In (Token)</button>
+        <button type="button" data-mode-switch="delivery" class="mode-pill flex-1 py-2.5 rounded-full text-xs font-bold border border-clifton-choco/15 min-h-[44px]">Home Delivery</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="pt-16 sm:pt-20">
+    <!-- 1A. MOBILE-EXCLUSIVE CLEAN HERO BANNER (Breathable, High-Contrast, Zero Clutter — md:hidden) -->
+    <section class="md:hidden relative bg-clifton-espresso text-clifton-offwhite overflow-hidden">
+      <div class="relative h-[340px] w-full overflow-hidden">
+        <img src="assets/images/chicken-daal-bun-kabab.jpg" alt="Cafee Clifton Karachi Style Bun Kabab" class="w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-t from-clifton-espresso via-clifton-espresso/55 to-clifton-espresso/20"></div>
+        <div class="absolute bottom-5 left-5 right-5">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-clifton-orange">
+            <span class="w-1.5 h-1.5 rounded-full bg-clifton-orange"></span>
+            Raja Center &middot; Gulberg II, Lahore
+          </span>
+          <h1 class="font-display font-extrabold text-[1.95rem] leading-[1.08] tracking-tight text-white mt-2">
+            Karachi&rsquo;s Iconic <span class="text-clifton-orange">Bun Kabab.</span>
+          </h1>
+          <p class="text-[13px] text-clifton-cream/85 mt-2 leading-relaxed">
+            The Authentic Taste of Karachi now in Lahore &mdash; cooked fresh on the tawa.
+          </p>
+        </div>
+      </div>
+
+      <div class="px-5 pt-4 pb-6 bg-clifton-espresso flex items-center gap-3">
+        <a href="#menu" class="flex-1 inline-flex items-center justify-center gap-2 bg-clifton-orange hover:bg-clifton-orangeDeep text-white font-bold py-3.5 px-4 rounded-full text-sm shadow-lg shadow-clifton-orange/25 min-h-[48px]">
+          <span>Order Now</span>
+          <i data-lucide="arrow-down" class="w-4 h-4"></i>
+        </a>
+        <button id="mobile-hero-qr-btn" type="button" class="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/20 text-white font-bold py-3.5 px-4 rounded-full text-sm min-h-[48px]">
+          <i data-lucide="scan-line" class="w-4 h-4 text-clifton-orange"></i>
+          <span>Scan QR</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 1B. DESKTOP-EXCLUSIVE FULL-BLEED EDITORIAL HERO BANNER (hidden md:flex) -->
+    <section class="hidden md:flex relative min-h-[86vh] items-center overflow-hidden bg-clifton-espresso text-clifton-offwhite">
+      <!-- Full-Bleed Dramatic Real Food Hero Banner Background -->
+      <div class="absolute inset-0 z-0">
+        <img data-parallax="0.14" src="assets/images/chicken-daal-bun-kabab.jpg" alt="Cafee Clifton Authentic Karachi Style Bun Kabab Hero Banner" class="w-full h-full object-cover object-center scale-105" />
+        <div class="absolute inset-0 bg-gradient-to-r from-clifton-espresso/95 via-clifton-espresso/80 to-clifton-espresso/45"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-clifton-espresso via-transparent to-clifton-espresso/45"></div>
+        <div class="absolute -bottom-24 left-1/3 w-[480px] h-[300px] rounded-full bg-clifton-orange/20 blur-3xl pointer-events-none"></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full py-16 lg:py-20">
+        <div class="grid grid-cols-12 gap-8 items-center">
+          <!-- Left Oversized Editorial Typography Over Banner -->
+          <div class="col-span-7">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-clifton-offwhite/10 backdrop-blur-md border border-clifton-orange/45 text-xs font-bold tracking-wider uppercase text-clifton-cream mb-6">
+              <span class="w-2 h-2 rounded-full bg-clifton-orange animate-pulse"></span>
+              Raja Center, Gulberg II &middot; Lahore
+            </div>
+
+            <h1 class="font-display font-extrabold text-5xl lg:text-[4.65rem] leading-[0.98] tracking-tight text-clifton-offwhite drop-shadow-sm">
+              <span class="hero-line-wrap"><span class="hero-line">Karachi&rsquo;s Iconic</span></span>
+              <span class="hero-line-wrap"><span class="hero-line hero-line-2 italic text-clifton-orange">Bun Kabab,</span></span>
+              <span class="hero-line-wrap"><span class="hero-line hero-line-3">Now in Lahore.</span></span>
+            </h1>
+
+            <p class="mt-5 text-base lg:text-lg text-clifton-cream/85 max-w-xl leading-relaxed font-medium">
+              The Authentic Taste of Karachi now in Lahore. Butter-toasted buns, spiced daal &amp; beef patties seared live on the tawa, tangy imli chutney, and crisp kachoris &mdash; served straight from Gulberg II.
+            </p>
+
+            <!-- Action Row -->
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <a href="#menu" class="inline-flex items-center justify-center gap-2.5 bg-clifton-orange hover:bg-clifton-orangeDeep text-white font-bold px-7 py-4 rounded-full text-sm lg:text-base shadow-xl shadow-clifton-orange/30 transition-all duration-200 hover:-translate-y-0.5 min-h-[52px]">
+                <span>Order From Menu</span>
+                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+              </a>
+              <button id="hero-dinein-btn" type="button" class="inline-flex items-center justify-center gap-2 bg-clifton-offwhite/12 hover:bg-clifton-offwhite hover:text-clifton-choco backdrop-blur-md border border-clifton-offwhite/25 text-clifton-offwhite font-bold px-6 py-4 rounded-full text-sm lg:text-base transition-all duration-200 min-h-[52px]">
+                <i data-lucide="scan-line" class="w-4 h-4 text-clifton-orange"></i>
+                <span>Scan QR / Dine-In Token</span>
+              </button>
+            </div>
+
+            <!-- Compact Proof Strip -->
+            <div class="mt-9 pt-6 border-t border-white/15 grid grid-cols-3 gap-4 max-w-lg">
+              <div>
+                <p class="font-display font-extrabold text-2xl text-white">Rs. 50+</p>
+                <p class="text-xs font-semibold text-clifton-cream/70 mt-0.5">Kachoris &amp; Sides</p>
+              </div>
+              <div>
+                <p class="font-display font-extrabold text-2xl text-clifton-orange">4 Types</p>
+                <p class="text-xs font-semibold text-clifton-cream/70 mt-0.5">Karachi Bun Kababs</p>
+              </div>
+              <div>
+                <p class="font-display font-extrabold text-2xl text-white">Live Tawa</p>
+                <p class="text-xs font-semibold text-clifton-cream/70 mt-0.5">Made Fresh to Order</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Floating Overlapping Editorial Collage Over Full-Bleed Banner -->
+          <div class="col-span-5 relative">
+            <div class="relative mx-auto max-w-sm lg:ml-auto">
+              <div data-parallax="-0.05" class="relative arch-frame overflow-hidden border-[5px] border-clifton-cream/90 shadow-2xl shadow-black/50 aspect-[4/5] bg-clifton-choco">
+                <img src="assets/images/beef-daal-bun-kabab.jpg" alt="Signature Beef Daal Bun Kabab" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-clifton-espresso/85 via-transparent to-transparent"></div>
+                <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-2 text-clifton-offwhite">
+                  <div>
+                    <span class="text-[10px] uppercase tracking-[0.18em] font-bold text-clifton-orange">House Signature</span>
+                    <p class="font-serif font-bold text-lg leading-tight">Beef Daal Bun Kabab</p>
+                  </div>
+                  <span class="bg-clifton-orange text-white text-xs font-extrabold px-3 py-1.5 rounded-full shrink-0">Rs. 220</span>
+                </div>
+              </div>
+
+              <div class="float-slow absolute -top-5 -left-10 w-36 rounded-2xl overflow-hidden border-[3px] border-clifton-offwhite shadow-2xl bg-clifton-offwhite">
+                <div class="aspect-[4/3] overflow-hidden">
+                  <img src="assets/images/tarkari-kachori.jpg" alt="Hot Aloo Tarkari Kachori" class="w-full h-full object-cover" />
+                </div>
+                <div class="px-2.5 py-2 flex items-center justify-between bg-clifton-offwhite text-clifton-choco">
+                  <span class="text-[11px] font-extrabold leading-tight">Kachori</span>
+                  <span class="text-[11px] font-extrabold text-clifton-orange">Rs. 50</span>
+                </div>
+              </div>
+
+              <div class="absolute -top-4 -right-4 bg-clifton-offwhite text-clifton-choco rounded-2xl px-3.5 py-2.5 shadow-2xl border-2 border-clifton-orange/40 flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full overflow-hidden bg-white shrink-0 border border-clifton-orange/30">
+                  <img src="assets/images/logo.jpg" alt="Cafee Clifton Crest" class="w-full h-full object-cover" />
+                </div>
+                <div class="leading-tight">
+                  <span class="block text-[10px] uppercase tracking-[0.14em] text-clifton-orange font-extrabold">Original Recipe</span>
+                  <span class="block text-xs font-extrabold">Clifton to Gulberg</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EDITORIAL MARQUEE STRIP -->
+    <div class="hidden md:block bg-clifton-choco text-clifton-cream py-3.5 overflow-hidden border-y border-clifton-orange/25" aria-hidden="true">
+      <div class="marquee-track items-center gap-8 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.2em]">
+        <span>Karachi Style Bun Kabab</span>
+        <span class="text-clifton-orange">&bull;</span>
+        <span>Hot Aloo Tarkari Kachori</span>
+        <span class="text-clifton-orange">&bull;</span>
+        <span>Tangy Signature Chutney</span>
+        <span class="text-clifton-orange">&bull;</span>
+        <span>Raja Center Gulberg II Lahore</span>
+        <span class="text-clifton-orange">&bull;</span>
+        <span>Dine-In Token &amp; Home Delivery</span>
+        <span class="text-clifton-orange">&bull;</span>
+        <span>Karachi Style Bun Kabab</span>
+        <span class="text-clifton-orange">&bull;</span>
+        <span>Hot Aloo Tarkari Kachori</span>
+        <span class="text-clifton-orange">&bull;</span>
+        <span>Tangy Signature Chutney</span>
+        <span class="text-clifton-orange">&bull;</span>
+        <span>Raja Center Gulberg II Lahore</span>
+        <span class="text-clifton-orange">&bull;</span>
+        <span>Dine-In Token &amp; Home Delivery</span>
+        <span class="text-clifton-orange">&bull;</span>
+      </div>
+    </div>
+
+    <!-- 3. CREATIVE HORIZONTAL FOOD SHOWCASE ("THE TAWA EDIT") -->
+    <section id="showcase" class="hidden md:block py-20 lg:py-24 bg-clifton-offwhite">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-clifton-orange">01 / Signature Showcase</span>
+            <h2 class="font-serif font-extrabold text-3xl sm:text-5xl text-clifton-choco mt-2 leading-[1.05]">
+              Straight Off The <span class="italic text-clifton-orange">Tawa.</span>
+            </h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <p class="text-sm text-clifton-muted max-w-xs hidden lg:block">Real steel-plate pours, crisp red onions, and golden toasted buns — photographed right at our counter.</p>
+            <div class="flex items-center gap-2">
+              <button id="showcase-prev" type="button" aria-label="Scroll showcase left" class="w-11 h-11 rounded-full border border-clifton-choco/20 hover:border-clifton-orange hover:bg-clifton-orange hover:text-white flex items-center justify-center transition-colors">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              </button>
+              <button id="showcase-next" type="button" aria-label="Scroll showcase right" class="w-11 h-11 rounded-full bg-clifton-choco text-white hover:bg-clifton-orange flex items-center justify-center transition-colors">
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal Scroll-Snap Rail -->
+        <div id="showcase-rail" class="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-6 -mx-4 px-4 sm:mx-0 sm:px-0">
+          <!-- Showcase Slide 1 -->
+          <article class="snap-start shrink-0 w-[82vw] sm:w-[340px] lg:w-[390px] group">
+            <div class="relative rounded-[32px] overflow-hidden aspect-[4/5] bg-clifton-cream shadow-lg">
+              <img src="assets/images/beef-daal-bun-kabab.jpg" alt="Beef Daal Bun Kabab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-clifton-espresso/85 via-clifton-espresso/15 to-transparent"></div>
+              <span class="absolute top-4 left-4 font-display font-extrabold text-xs tracking-widest uppercase bg-clifton-orange text-white px-3 py-1 rounded-full">01 &middot; Signature</span>
+              <div class="absolute bottom-5 left-5 right-5 text-clifton-offwhite">
+                <h3 class="font-serif font-bold text-2xl">Beef Daal Bun Kabab</h3>
+                <p class="text-xs text-clifton-cream/85 mt-1">Spiced beef &amp; daal shami dipped in egg, buttered bun, house green chutney &amp; crisp onions.</p>
+                <div class="mt-4 flex items-center justify-between">
+                  <span class="font-display font-extrabold text-xl text-clifton-orange">Rs. 220</span>
+                  <button type="button" data-quick-add="beef-daal-bun-kabab" class="inline-flex items-center gap-1.5 bg-clifton-offwhite text-clifton-choco hover:bg-clifton-orange hover:text-white font-bold text-xs px-4 py-2.5 rounded-full transition-colors min-h-[40px]">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Showcase Slide 2 (Offset downward for editorial rhythm) -->
+          <article class="snap-start shrink-0 w-[82vw] sm:w-[340px] lg:w-[390px] sm:mt-8 group">
+            <div class="relative rounded-[32px] overflow-hidden aspect-[4/5] bg-clifton-cream shadow-lg">
+              <img src="assets/images/chicken-daal-bun-kabab.jpg" alt="Chicken Daal Bun Kabab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-clifton-espresso/85 via-clifton-espresso/15 to-transparent"></div>
+              <span class="absolute top-4 left-4 font-display font-extrabold text-xs tracking-widest uppercase bg-clifton-offwhite text-clifton-choco px-3 py-1 rounded-full">02 &middot; Bestseller</span>
+              <div class="absolute bottom-5 left-5 right-5 text-clifton-offwhite">
+                <h3 class="font-serif font-bold text-2xl">Chicken Daal Bun Kabab</h3>
+                <p class="text-xs text-clifton-cream/85 mt-1">Shredded spiced chicken &amp; lentil patty grilled golden, served with dark tangy imli chutney.</p>
+                <div class="mt-4 flex items-center justify-between">
+                  <span class="font-display font-extrabold text-xl text-clifton-orange">Rs. 200</span>
+                  <button type="button" data-quick-add="chicken-daal-bun-kabab" class="inline-flex items-center gap-1.5 bg-clifton-offwhite text-clifton-choco hover:bg-clifton-orange hover:text-white font-bold text-xs px-4 py-2.5 rounded-full transition-colors min-h-[40px]">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Showcase Slide 3 -->
+          <article class="snap-start shrink-0 w-[82vw] sm:w-[340px] lg:w-[390px] group">
+            <div class="relative rounded-[32px] overflow-hidden aspect-[4/5] bg-clifton-cream shadow-lg">
+              <img src="assets/images/tarkari-kachori.jpg" alt="Daal Aloo Tarkari Kachori" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-clifton-espresso/85 via-clifton-espresso/15 to-transparent"></div>
+              <span class="absolute top-4 left-4 font-display font-extrabold text-xs tracking-widest uppercase bg-clifton-orange text-white px-3 py-1 rounded-full">03 &middot; Hot &amp; Flaky</span>
+              <div class="absolute bottom-5 left-5 right-5 text-clifton-offwhite">
+                <h3 class="font-serif font-bold text-2xl">Aloo Tarkari Kachori</h3>
+                <p class="text-xs text-clifton-cream/85 mt-1">Crisp puffed Karachi kachori paired with spiced aloo tarkari and fiery tangy achaar.</p>
+                <div class="mt-4 flex items-center justify-between">
+                  <span class="font-display font-extrabold text-xl text-clifton-orange">Rs. 50 <span class="text-xs font-normal text-clifton-cream/80">/ pc</span></span>
+                  <button type="button" data-quick-add="tarkari-kachori" class="inline-flex items-center gap-1.5 bg-clifton-offwhite text-clifton-choco hover:bg-clifton-orange hover:text-white font-bold text-xs px-4 py-2.5 rounded-full transition-colors min-h-[40px]">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Showcase Slide 4 -->
+          <article class="snap-start shrink-0 w-[82vw] sm:w-[340px] lg:w-[390px] sm:mt-8 group">
+            <div class="relative rounded-[32px] overflow-hidden aspect-[4/5] bg-clifton-cream shadow-lg">
+              <img src="assets/images/aloo-bun-kabab.jpg" alt="Aloo Bun Kabab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-clifton-espresso/85 via-clifton-espresso/15 to-transparent"></div>
+              <span class="absolute top-4 left-4 font-display font-extrabold text-xs tracking-widest uppercase bg-clifton-offwhite text-clifton-choco px-3 py-1 rounded-full">04 &middot; Street Classic</span>
+              <div class="absolute bottom-5 left-5 right-5 text-clifton-offwhite">
+                <h3 class="font-serif font-bold text-2xl">Aloo Bun Kabab</h3>
+                <p class="text-xs text-clifton-cream/85 mt-1">Pan-seared spiced potato tikki with crispy edges, signature dark chutney, and onion rings.</p>
+                <div class="mt-4 flex items-center justify-between">
+                  <span class="font-display font-extrabold text-xl text-clifton-orange">Rs. 170</span>
+                  <button type="button" data-quick-add="aloo-bun-kabab" class="inline-flex items-center gap-1.5 bg-clifton-offwhite text-clifton-choco hover:bg-clifton-orange hover:text-white font-bold text-xs px-4 py-2.5 rounded-full transition-colors min-h-[40px]">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Showcase Slide 5 -->
+          <article class="snap-start shrink-0 w-[82vw] sm:w-[340px] lg:w-[390px] group">
+            <div class="relative rounded-[32px] overflow-hidden aspect-[4/5] bg-clifton-cream shadow-lg">
+              <img src="assets/images/daal-bun-kabab.jpg" alt="Daal Bun Kabab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-clifton-espresso/85 via-clifton-espresso/15 to-transparent"></div>
+              <span class="absolute top-4 left-4 font-display font-extrabold text-xs tracking-widest uppercase bg-clifton-orange text-white px-3 py-1 rounded-full">05 &middot; Karachi Classic</span>
+              <div class="absolute bottom-5 left-5 right-5 text-clifton-offwhite">
+                <h3 class="font-serif font-bold text-2xl">Daal Bun Kabab</h3>
+                <p class="text-xs text-clifton-cream/85 mt-1">Slow-simmered chana daal masala patty seared on a hot griddle with soft toasted buns.</p>
+                <div class="mt-4 flex items-center justify-between">
+                  <span class="font-display font-extrabold text-xl text-clifton-orange">Rs. 200</span>
+                  <button type="button" data-quick-add="daal-bun-kabab" class="inline-flex items-center gap-1.5 bg-clifton-offwhite text-clifton-choco hover:bg-clifton-orange hover:text-white font-bold text-xs px-4 py-2.5 rounded-full transition-colors min-h-[40px]">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE EDITORIAL MENU (ASYMMETRIC LAYOUT, ZERO BORING CARDS) -->
+    <section id="menu" class="py-10 md:py-24 bg-clifton-cream/70 border-b border-clifton-choco/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-clifton-orange">02 / Karachi Style Menu</span>
+            <h2 class="font-serif font-extrabold text-3xl sm:text-5xl text-clifton-choco mt-2 leading-tight">
+              Pick Your <span class="italic text-clifton-orange">Craving.</span>
+            </h2>
+          </div>
+
+          <!-- Interactive Category Filter Bar -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap" role="tablist" aria-label="Menu Categories">
+            <button type="button" role="tab" data-category="all" class="cat-tab shrink-0 px-4 md:px-5 py-2.5 rounded-full text-xs md:text-sm font-bold transition-all duration-200 min-h-[44px]">All Items</button>
+            <button type="button" role="tab" data-category="bun-kababs" class="cat-tab shrink-0 px-4 md:px-5 py-2.5 rounded-full text-xs md:text-sm font-bold transition-all duration-200 min-h-[44px]">Bun Kababs</button>
+            <button type="button" role="tab" data-category="kachori-sides" class="cat-tab shrink-0 px-4 md:px-5 py-2.5 rounded-full text-xs md:text-sm font-bold transition-all duration-200 min-h-[44px]">Kachori &amp; Sides</button>
+            <button type="button" role="tab" data-category="drinks" class="cat-tab shrink-0 px-4 md:px-5 py-2.5 rounded-full text-xs md:text-sm font-bold transition-all duration-200 min-h-[44px]">Drinks</button>
+          </div>
+        </div>
+
+        <!-- Asymmetric Editorial Menu Container (Dynamically rendered & synced with Cart) -->
+        <div id="editorial-menu-grid" class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-7"></div>
+
+        <!-- View Authentic Printed Menu Card Link -->
+        <div class="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 bg-clifton-offwhite rounded-3xl p-6 border border-clifton-choco/10 reveal">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-clifton-orange/15 text-clifton-orange flex items-center justify-center shrink-0">
+              <i data-lucide="utensils" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="font-serif font-bold text-lg text-clifton-choco">Dine-In or Home Delivery?</h3>
+              <p class="text-sm text-clifton-muted">Scan QR at counter &amp; enter your counter Token Number for Dine-In, or order Delivery straight to your door.</p>
+            </div>
+          </div>
+          <button id="open-original-menu-btn" type="button" class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-full border border-clifton-choco/20 hover:border-clifton-orange hover:text-clifton-orange font-bold text-sm transition-colors min-h-[44px]">
+            <i data-lucide="image" class="w-4 h-4"></i>
+            <span>View Counter Menu Card</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BRAND STORY SECTION (ASYMMETRIC OVERLAPPING EDITORIAL) -->
+    <section id="story" class="py-12 md:py-28 bg-clifton-offwhite overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          <!-- Overlapping Photos Column -->
+          <div class="lg:col-span-6 relative reveal-scale">
+            <div class="relative max-w-lg mx-auto lg:mx-0">
+              <div class="rounded-[36px] overflow-hidden shadow-2xl border-4 border-clifton-cream aspect-[4/4]">
+                <img src="assets/images/daal-bun-kabab.jpg" alt="Cafee Clifton Signature Orange Table Plate" class="w-full h-full object-cover" />
+              </div>
+              <!-- Overlapping Secondary Photo (Desktop Only for Clean Mobile Spacing) -->
+              <div class="hidden md:block absolute -bottom-8 -right-8 w-56 rounded-3xl overflow-hidden border-[5px] border-clifton-offwhite shadow-2xl bg-clifton-choco">
+                <img src="assets/images/aloo-bun-kabab.jpg" alt="Fresh Aloo Bun Kabab and Chutney" class="w-full h-40 sm:h-48 object-cover" />
+              </div>
+              <!-- Orange Accent Tag -->
+              <div class="absolute -top-5 left-6 bg-clifton-orange text-white px-5 py-2.5 rounded-full font-display font-extrabold text-xs uppercase tracking-[0.18em] shadow-lg">
+                Karachi Soul &middot; Lahore Heart
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial Story Copy Column -->
+          <div class="lg:col-span-6 mt-6 lg:mt-0 reveal">
+            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-clifton-orange">03 / Brand Story</span>
+            <h2 class="font-serif font-extrabold text-3xl sm:text-5xl text-clifton-choco mt-3 leading-[1.06]">
+              From Clifton&rsquo;s Sea Breeze to <span class="italic text-clifton-orange">Gulberg&rsquo;s Evening Rush.</span>
+            </h2>
+            <p class="mt-6 text-base sm:text-lg text-clifton-choco/80 leading-relaxed">
+              Real Karachi Bun Kabab is never rushed and never faked. It is the sizzle of chana daal and spiced shami on a seasoned iron tawa, soft golden buns pressed in butter, sharp red onion rings, and dark tangy chutney poured generously onto a cold steel plate.
+            </p>
+            <p class="mt-4 text-base text-clifton-muted leading-relaxed">
+              At <strong class="text-clifton-choco">Cafee Clifton</strong>, we brought that exact late-night Karachi street craft to <strong class="text-clifton-choco">Shop No. G-220, Raja Center, Gulberg II, Lahore</strong> &mdash; paired with crisp, piping-hot Aloo Tarkari Kachoris and honest street prices.
+            </p>
+
+            <!-- 3 Craft Pillars -->
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-clifton-cream border border-clifton-choco/8">
+                <span class="font-display font-extrabold text-clifton-orange text-sm">01</span>
+                <h3 class="font-bold text-sm text-clifton-choco mt-1">Original Chutney</h3>
+                <p class="text-xs text-clifton-muted mt-1 leading-relaxed">House-ground tangy imli &amp; green spice blend.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-clifton-cream border border-clifton-choco/8">
+                <span class="font-display font-extrabold text-clifton-orange text-sm">02</span>
+                <h3 class="font-bold text-sm text-clifton-choco mt-1">Toasted Soft Buns</h3>
+                <p class="text-xs text-clifton-muted mt-1 leading-relaxed">Warm, pillowy Karachi buns seared right before serving.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-clifton-cream border border-clifton-choco/8">
+                <span class="font-display font-extrabold text-clifton-orange text-sm">03</span>
+                <h3 class="font-bold text-sm text-clifton-choco mt-1">Zero Shortcuts</h3>
+                <p class="text-xs text-clifton-muted mt-1 leading-relaxed">Cooked fresh per counter token or delivery order.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HOW ORDERING WORKS (DINE-IN VS HOME DELIVERY CLARITY) -->
+    <section class="py-16 sm:py-20 bg-clifton-choco text-clifton-offwhite">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Dine-In Card -->
+          <div class="rounded-[32px] bg-clifton-espresso/90 border border-clifton-orange/25 p-7 sm:p-9 flex flex-col justify-between reveal">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-clifton-orange/20 text-clifton-orange text-xs font-extrabold uppercase tracking-wider">
+                <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Dine-In at Raja Center
+              </div>
+              <h3 class="font-serif font-bold text-2xl sm:text-3xl mt-4">Scan QR &rarr; Enter Your Counter Token</h3>
+              <p class="text-sm sm:text-base text-clifton-cream/75 mt-3 leading-relaxed">
+                Already at Cafee Clifton? Enter the <strong class="text-white">Token Number provided by our counter</strong> inside the cart and send your order directly to our Kitchen Dashboard. No table numbers, no random tokens.
+              </p>
+            </div>
+            <button type="button" data-open-mode="dine-in" class="mt-7 inline-flex items-center justify-center gap-2 bg-clifton-orange hover:bg-clifton-orangeDeep text-white font-bold px-6 py-3.5 rounded-full text-sm transition-colors self-start min-h-[48px]">
+              <span>Start Dine-In Order</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Home Delivery Card -->
+          <div class="rounded-[32px] bg-clifton-cream text-clifton-choco p-7 sm:p-9 flex flex-col justify-between reveal">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-clifton-choco/10 text-clifton-choco text-xs font-extrabold uppercase tracking-wider">
+                <i data-lucide="bike" class="w-3.5 h-3.5 text-clifton-orange"></i> Home Delivery in Lahore
+              </div>
+              <h3 class="font-serif font-bold text-2xl sm:text-3xl mt-4">Fresh Karachi Street Food at Your Door</h3>
+              <p class="text-sm sm:text-base text-clifton-muted mt-3 leading-relaxed">
+                Add your favorite Bun Kababs &amp; Kachoris to cart, enter your <strong class="text-clifton-choco">Name, Phone &amp; Delivery Address</strong>, and submit directly — or optionally send your itemized order via WhatsApp.
+              </p>
+            </div>
+            <button type="button" data-open-mode="delivery" class="mt-7 inline-flex items-center justify-center gap-2 bg-clifton-choco hover:bg-clifton-orange text-white font-bold px-6 py-3.5 rounded-full text-sm transition-colors self-start min-h-[48px]">
+              <span>Start Home Delivery</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. VISUALLY IMPRESSIVE EDITORIAL FOOTER -->
+  <footer id="visit" class="bg-clifton-espresso text-clifton-cream pt-16 pb-28 md:pb-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-full overflow-hidden bg-white border-2 border-clifton-orange">
+              <img src="assets/images/logo.jpg" alt="Cafee Clifton" class="w-full h-full object-cover" />
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-xl text-white">CAFEE CLIFTON</p>
+              <p class="text-xs text-clifton-orange font-semibold">The Authentic Taste of Karachi now in Lahore.</p>
+            </div>
+          </div>
+          <p class="mt-5 text-sm text-clifton-cream/70 max-w-sm leading-relaxed">
+            Luxury street food craft without losing our steel-plate Karachi soul. Come taste the sizzle at Gulberg II or order fresh to your doorstep.
+          </p>
+        </div>
+
+        <div class="md:col-span-4">
+          <h4 class="text-xs font-extrabold uppercase tracking-[0.2em] text-clifton-orange mb-4">Visit &amp; Contact</h4>
+          <ul class="space-y-3 text-sm text-clifton-cream/85">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-clifton-orange shrink-0 mt-0.5"></i>
+              <span>Shop No. G-220, Raja Center, Gulberg II, Lahore</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-clifton-orange shrink-0"></i>
+              <a href="tel:03016376555" class="hover:text-clifton-orange transition-colors font-semibold">0301-6376555</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="message-circle" class="w-4 h-4 text-clifton-orange shrink-0"></i>
+              <a href="https://wa.me/923016376555" target="_blank" rel="noopener noreferrer" class="hover:text-clifton-orange transition-colors">WhatsApp Home Delivery: 0301-6376555</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-[0.2em] text-clifton-orange mb-4">Explore</h4>
+          <ul class="space-y-2.5 text-sm text-clifton-cream/80 font-medium">
+            <li><a href="#showcase" class="hover:text-clifton-orange transition-colors">The Tawa Edit</a></li>
+            <li><a href="#menu" class="hover:text-clifton-orange transition-colors">Karachi Bun Kabab Menu</a></li>
+            <li><a href="#story" class="hover:text-clifton-orange transition-colors">Karachi to Lahore Story</a></li>
+            <li><button id="footer-cart-btn" type="button" class="hover:text-clifton-orange transition-colors">Open Order Cart</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Oversized Editorial Brand Wordmark -->
+      <div class="pt-10 pb-6 overflow-hidden">
+        <p class="font-display font-extrabold text-[11vw] lg:text-[7.5rem] leading-[0.88] tracking-tighter text-white/10 select-none text-center">
+          CAFEE CLIFTON
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-clifton-cream/55 pt-4 border-t border-white/10">
+        <p>&copy; <span id="copyright-year">2026</span> Cafee Clifton, Gulberg II, Lahore. All rights reserved.</p>
+        <p>Authentic Karachi Street Craft &middot; Built for Dine-In &amp; Delivery</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CLEAN MOBILE BOTTOM NAVIGATION BAR (md:hidden) -->
+  <nav id="mobile-app-dock" aria-label="Mobile Navigation" class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-clifton-offwhite/95 backdrop-blur-lg border-t border-clifton-choco/12 px-3 py-2 shadow-[0_-8px_24px_rgba(42,24,16,0.08)]">
+    <div id="mobile-cart-bar" class="hidden mb-2">
+      <button id="mobile-open-cart-btn" type="button" class="w-full bg-clifton-orange text-white rounded-full px-4 py-2.5 flex items-center justify-between text-xs font-extrabold shadow-md min-h-[44px]">
+        <span class="flex items-center gap-2">
+          <span id="mobile-bar-count" class="w-6 h-6 rounded-full bg-clifton-choco text-white text-[11px] flex items-center justify-center">0</span>
+          <span>View Order</span>
+        </span>
+        <span id="mobile-bar-total" class="font-extrabold text-sm">Rs. 0</span>
+      </button>
+    </div>
+    <div class="grid grid-cols-4 items-center text-center text-[11px] font-bold text-clifton-choco/75">
+      <a href="#top" class="flex flex-col items-center gap-0.5 py-1 hover:text-clifton-orange">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span>Home</span>
+      </a>
+      <a href="#menu" class="flex flex-col items-center gap-0.5 py-1 hover:text-clifton-orange">
+        <i data-lucide="utensils" class="w-5 h-5"></i>
+        <span>Menu</span>
+      </a>
+      <button id="mobile-dock-qr-btn" type="button" class="flex flex-col items-center gap-0.5 py-1 text-clifton-orange">
+        <i data-lucide="scan-line" class="w-5 h-5"></i>
+        <span>Scan QR</span>
+      </button>
+      <button id="mobile-dock-cart-btn" type="button" class="flex flex-col items-center gap-0.5 py-1 hover:text-clifton-orange">
+        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        <span>Cart</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- STYLISH ANIMATED SHOPPING CART DRAWER -->
+  <div id="cart-backdrop" class="fixed inset-0 z-[85] bg-clifton-espresso/60 backdrop-blur-sm" aria-hidden="true"></div>
+  <aside id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" class="fixed top-0 right-0 bottom-0 z-[90] w-full max-w-md bg-clifton-offwhite shadow-2xl flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 border-b border-clifton-choco/10 flex items-center justify-between bg-clifton-cream/70">
+      <div>
+        <h2 id="cart-title" class="font-serif font-extrabold text-2xl text-clifton-choco">Your Order</h2>
+        <p class="text-xs font-semibold text-clifton-muted">Cafee Clifton &middot; Raja Center, Gulberg II</p>
+      </div>
+      <button id="close-cart-btn" type="button" aria-label="Close Cart" class="w-10 h-10 rounded-full bg-clifton-offwhite hover:bg-clifton-choco hover:text-white border border-clifton-choco/15 flex items-center justify-center transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Order Type Switcher (Dine-In vs Home Delivery) -->
+    <div class="px-6 pt-4 pb-2 bg-clifton-offwhite">
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-clifton-cream border border-clifton-choco/10">
+        <button id="tab-dine-in" type="button" class="py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all duration-200 flex items-center justify-center gap-1.5 min-h-[42px]">
+          <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Dine-In (Token)
+        </button>
+        <button id="tab-delivery" type="button" class="py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all duration-200 flex items-center justify-center gap-1.5 min-h-[42px]">
+          <i data-lucide="bike" class="w-3.5 h-3.5"></i> Home Delivery
+        </button>
+      </div>
+    </div>
+
+    <!-- Scrollable Cart Items + Order Form -->
+    <div class="flex-1 overflow-y-auto px-6 py-4 space-y-5">
+      <!-- Cart Items List -->
+      <div id="cart-items-list" class="space-y-3"></div>
+
+      <!-- Dine-In Form (STRICT: Counter Token Number ONLY — Never table number, never random token, never WhatsApp) -->
+      <form id="dinein-form" class="space-y-3.5 pt-4 border-t border-clifton-choco/10" novalidate>
+        <div class="rounded-2xl bg-clifton-cream p-3.5 border border-clifton-orange/25 text-xs text-clifton-choco/85 leading-relaxed">
+          <strong class="text-clifton-orange block mb-0.5">Dine-In Kitchen Direct Flow</strong>
+          Enter the exact <strong>Token Number already provided by Cafee Clifton</strong> at the counter. Your order routes directly to the Kitchen Dashboard.
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="dinein-token" class="block text-xs font-extrabold uppercase tracking-wider text-clifton-choco">Restaurant Token Number *</label>
+            <button id="cart-open-qr-btn" type="button" class="inline-flex items-center gap-1 text-[11px] font-extrabold text-clifton-orange hover:text-clifton-choco transition-colors">
+              <i data-lucide="scan-line" class="w-3.5 h-3.5"></i> Scan QR
+            </button>
+          </div>
+          <input id="dinein-token" name="tokenNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 14 (from your counter slip)" required class="w-full px-4 py-3 rounded-xl bg-white border border-clifton-choco/20 text-sm font-semibold text-clifton-choco placeholder:text-clifton-muted/60 focus:border-clifton-orange" />
+          <p id="dinein-error" class="hidden text-xs font-bold text-red-600 mt-1.5"></p>
+        </div>
+        <button type="submit" class="w-full bg-clifton-orange hover:bg-clifton-orangeDeep text-white font-extrabold py-3.5 px-5 rounded-full text-sm shadow-lg shadow-clifton-orange/25 transition-all flex items-center justify-center gap-2 min-h-[48px]">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Submit to Kitchen Dashboard</span>
+        </button>
+      </form>
+
+      <!-- Home Delivery Form (Name, Phone, Delivery Address + Optional WhatsApp) -->
+      <form id="delivery-form" class="hidden space-y-3.5 pt-4 border-t border-clifton-choco/10" novalidate>
+        <div>
+          <label for="delivery-name" class="block text-xs font-extrabold uppercase tracking-wider text-clifton-choco mb-1.5">Full Name *</label>
+          <input id="delivery-name" name="customerName" type="text" placeholder="Your full name" required class="w-full px-4 py-3 rounded-xl bg-white border border-clifton-choco/20 text-sm font-semibold text-clifton-choco placeholder:text-clifton-muted/60" />
+        </div>
+        <div>
+          <label for="delivery-phone" class="block text-xs font-extrabold uppercase tracking-wider text-clifton-choco mb-1.5">Phone Number *</label>
+          <input id="delivery-phone" name="phone" type="tel" placeholder="03XX-XXXXXXX" required class="w-full px-4 py-3 rounded-xl bg-white border border-clifton-choco/20 text-sm font-semibold text-clifton-choco placeholder:text-clifton-muted/60" />
+        </div>
+        <div>
+          <label for="delivery-address" class="block text-xs font-extrabold uppercase tracking-wider text-clifton-choco mb-1.5">Delivery Address (Lahore) *</label>
+          <textarea id="delivery-address" name="address" rows="2" placeholder="House / Flat, Street, Block, Area (e.g. Gulberg II, Lahore)" required class="w-full px-4 py-3 rounded-xl bg-white border border-clifton-choco/20 text-sm font-semibold text-clifton-choco placeholder:text-clifton-muted/60 resize-none"></textarea>
+        </div>
+        <p id="delivery-error" class="hidden text-xs font-bold text-red-600"></p>
+        <div class="space-y-2.5 pt-1">
+          <button type="submit" class="w-full bg-clifton-orange hover:bg-clifton-orangeDeep text-white font-extrabold py-3.5 px-5 rounded-full text-sm shadow-lg shadow-clifton-orange/25 transition-all flex items-center justify-center gap-2 min-h-[48px]">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Submit Home Delivery Order</span>
+          </button>
+          <button id="whatsapp-delivery-btn" type="button" class="w-full bg-clifton-choco hover:bg-clifton-espresso text-clifton-offwhite font-bold py-3.5 px-5 rounded-full text-sm transition-all flex items-center justify-center gap-2 min-h-[48px]">
+            <i data-lucide="message-circle" class="w-4 h-4 text-green-400"></i>
+            <span>Order via WhatsApp (Optional)</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Drawer Sticky Totals Footer -->
+    <div class="px-6 py-4 bg-clifton-cream border-t border-clifton-choco/10">
+      <div class="flex items-center justify-between text-sm font-semibold text-clifton-muted">
+        <span>Items Total</span>
+        <span id="cart-subtotal" class="font-display font-extrabold text-xl text-clifton-choco">Rs. 0</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ORDER CONFIRMATION / PAYLOAD PREVIEW MODAL (No Fake Backend Claims) -->
+  <div id="order-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-clifton-espresso/75 backdrop-blur-sm">
+    <div class="bg-clifton-offwhite rounded-[32px] max-w-md w-full p-6 sm:p-8 shadow-2xl border border-clifton-orange/30 relative">
+      <div class="w-12 h-12 rounded-2xl bg-clifton-orange/15 text-clifton-orange flex items-center justify-center mb-4">
+        <i data-lucide="check-check" class="w-6 h-6"></i>
+      </div>
+      <h3 id="order-modal-title" class="font-serif font-extrabold text-2xl text-clifton-choco">Order Ready for Dispatch</h3>
+      <p id="order-modal-subtitle" class="text-sm text-clifton-muted mt-1.5 leading-relaxed"></p>
+      <div id="order-modal-summary" class="mt-4 rounded-2xl bg-clifton-cream p-4 text-xs space-y-1.5 border border-clifton-choco/10"></div>
+      <p class="mt-3 text-[11px] text-clifton-muted leading-relaxed">
+        <strong>Frontend Preview Note:</strong> No fake backend is simulated here. This validated order payload is structured to connect directly to your existing shared database &amp; Kitchen Dashboard endpoint.
+      </p>
+      <div class="mt-5 flex items-center gap-2.5">
+        <button id="order-modal-done" type="button" class="flex-1 bg-clifton-choco hover:bg-clifton-orange text-white font-bold py-3 rounded-full text-sm transition-colors min-h-[44px]">Done &amp; Clear Cart</button>
+        <button id="order-modal-keep" type="button" class="px-5 py-3 rounded-full border border-clifton-choco/20 text-clifton-choco font-bold text-sm hover:border-clifton-orange min-h-[44px]">Keep Editing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORIGINAL PRINTED MENU CARD LIGHTBOX MODAL -->
+  <div id="menu-card-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-clifton-espresso/85 backdrop-blur-sm">
+    <div class="relative max-w-lg w-full bg-clifton-offwhite rounded-3xl p-3 shadow-2xl">
+      <button id="close-menu-card-modal" type="button" aria-label="Close menu card preview" class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-clifton-orange text-white flex items-center justify-center shadow-lg hover:bg-clifton-choco transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <img src="assets/images/menu-card.jpg" alt="Original Cafee Clifton Menu Card" class="w-full max-h-[82vh] object-contain rounded-2xl" />
+    </div>
+  </div>
+
+  <!-- INTERACTIVE QR CODE SCANNER MODAL (Camera + Image Upload + Manual Token Entry) -->
+  <div id="qr-scanner-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" class="fixed inset-0 z-[105] hidden items-center justify-center p-4 bg-clifton-espresso/85 backdrop-blur-md">
+    <div class="bg-clifton-offwhite rounded-[32px] max-w-md w-full overflow-hidden shadow-2xl border border-clifton-orange/35">
+      <div class="px-6 py-4 bg-clifton-choco text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-clifton-orange/20 text-clifton-orange flex items-center justify-center">
+            <i data-lucide="scan-line" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="qr-modal-title" class="font-bold text-base leading-tight">Dine-In QR Scanner</h3>
+            <p class="text-[11px] text-clifton-cream/75">Scan Cafee Clifton counter QR code</p>
+          </div>
+        </div>
+        <button id="close-qr-modal-btn" type="button" aria-label="Close QR Scanner" class="w-9 h-9 rounded-full bg-white/10 hover:bg-clifton-orange text-white flex items-center justify-center transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <!-- Camera Viewport Frame -->
+        <div class="relative rounded-2xl overflow-hidden bg-clifton-espresso aspect-square max-h-[260px] mx-auto w-full flex items-center justify-center border-2 border-clifton-orange/40">
+          <video id="qr-video" playsinline muted class="w-full h-full object-cover hidden"></video>
+          <div id="qr-placeholder" class="text-center px-6 py-8 text-clifton-cream/85 space-y-2.5">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-clifton-orange/20 text-clifton-orange flex items-center justify-center">
+              <i data-lucide="camera" class="w-7 h-7"></i>
+            </div>
+            <p id="qr-status-text" class="text-xs font-semibold leading-relaxed">Tap "Start Camera" to scan the Dine-In QR code at Cafee Clifton.</p>
+          </div>
+          <!-- Viewfinder Corners & Laser -->
+          <div class="pointer-events-none absolute inset-6 border-2 border-clifton-orange/70 rounded-2xl overflow-hidden">
+            <div class="qr-laser h-0.5 w-full bg-clifton-orange shadow-[0_0_12px_#FF6A00]"></div>
+          </div>
+        </div>
+
+        <!-- Scanner Action Controls -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="start-camera-btn" type="button" class="inline-flex items-center justify-center gap-2 bg-clifton-orange hover:bg-clifton-orangeDeep text-white font-bold py-3 px-4 rounded-full text-xs transition-colors min-h-[44px]">
+            <i data-lucide="camera" class="w-4 h-4"></i>
+            <span>Start Camera</span>
+          </button>
+          <label for="qr-file-input" class="cursor-pointer inline-flex items-center justify-center gap-2 bg-clifton-cream hover:bg-clifton-sand text-clifton-choco border border-clifton-choco/15 font-bold py-3 px-4 rounded-full text-xs transition-colors min-h-[44px]">
+            <i data-lucide="upload" class="w-4 h-4 text-clifton-orange"></i>
+            <span>Upload QR Photo</span>
+            <input id="qr-file-input" type="file" accept="image/*" class="sr-only" />
+          </label>
+        </div>
+
+        <!-- Direct Counter Token Fallback (Never generates random token) -->
+        <div class="pt-3 border-t border-clifton-choco/10">
+          <p class="text-[11px] font-semibold text-clifton-muted mb-2">Already have your counter slip? Enter the Token Number provided by the restaurant:</p>
+          <div class="flex gap-2">
+            <input id="qr-manual-token" type="text" inputmode="numeric" placeholder="Counter Token # (e.g. 14)" class="flex-1 px-4 py-2.5 rounded-full bg-white border border-clifton-choco/20 text-xs font-bold text-clifton-choco" />
+            <button id="qr-apply-token-btn" type="button" class="bg-clifton-choco hover:bg-clifton-orange text-white font-bold px-5 py-2.5 rounded-full text-xs transition-colors min-h-[42px]">Use Token</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let MENU_ITEMS = [
+        {
+          id: 'beef-daal-bun-kabab',
+          name: 'Beef Daal Bun Kabab',
+          price: 220,
+          unit: '',
+          category: 'bun-kababs',
+          badge: 'Signature',
+          description: 'Rich spiced beef & chana daal patty dipped in egg, butter-toasted bun, green chutney & crisp red onions.',
+          image: 'assets/images/beef-daal-bun-kabab.jpg',
+          layout: 'featured-dark'
+        },
+        {
+          id: 'chicken-daal-bun-kabab',
+          name: 'Chicken Daal Bun Kabab',
+          price: 200,
+          unit: '',
+          category: 'bun-kababs',
+          badge: 'Bestseller',
+          description: 'Tender shredded chicken & lentil shami seared golden on the tawa with tangy dark imli chutney.',
+          image: 'assets/images/chicken-daal-bun-kabab.jpg',
+          layout: 'featured-arch'
+        },
+        {
+          id: 'daal-bun-kabab',
+          name: 'Daal / Daal Bun Kabab',
+          price: 200,
+          unit: '',
+          category: 'bun-kababs',
+          badge: 'Karachi Favorite',
+          description: 'Classic Karachi-style spiced chana daal kabab inside a warm buttered bun with fresh onion rings.',
+          image: 'assets/images/daal-bun-kabab.jpg',
+          layout: 'editorial-wide'
+        },
+        {
+          id: 'aloo-bun-kabab',
+          name: 'Aloo Bun Kabab',
+          price: 170,
+          unit: '',
+          category: 'bun-kababs',
+          badge: 'Street Classic',
+          description: 'Crispy pan-seared spiced potato tikki layered with house chutney and crunchy red onions.',
+          image: 'assets/images/aloo-bun-kabab.jpg',
+          layout: 'editorial-standard'
+        },
+        {
+          id: 'tarkari-kachori',
+          name: 'Daal / Aloo Tarkari Kachori',
+          price: 50,
+          unit: 'per piece',
+          category: 'kachori-sides',
+          badge: 'Hot & Flaky',
+          description: 'Puffed golden Karachi kachori served with spiced aloo tarkari and tangy red achaar.',
+          image: 'assets/images/tarkari-kachori.jpg',
+          layout: 'editorial-wide'
+        },
+        {
+          id: 'extra-bun',
+          name: 'Extra Bun',
+          price: 50,
+          unit: '',
+          category: 'kachori-sides',
+          badge: 'Freshly Toasted',
+          description: 'Extra soft, lightly butter-toasted Karachi bun straight from the tawa.',
+          image: 'assets/images/extra-bun.jpg',
+          layout: 'editorial-compact'
+        },
+        {
+          id: 'drink-7up',
+          name: 'Drink (7up)',
+          price: 60,
+          unit: '',
+          category: 'drinks',
+          badge: 'Ice Cold',
+          description: 'Chilled lemon-lime 7up to pair with spicy tawa bun kababs and hot kachoris.',
+          image: 'assets/images/drink-7up.jpg',
+          layout: 'editorial-compact'
+        },
+        {
+          id: 'mineral-water',
+          name: 'Mineral Water',
+          price: 60,
+          unit: '',
+          category: 'drinks',
+          badge: 'Chilled',
+          description: 'Pure chilled bottled mineral water for dine-in or home delivery.',
+          image: 'assets/images/mineral-water.jpg',
+          layout: 'editorial-compact'
+        }
+      ];
+
+      let activeCategory = 'all';
+      let orderMode = 'dine-in'; // 'dine-in' | 'delivery'
+      let cart = {}; // { itemId: quantity }
+
+      try {
+        const saved = localStorage.getItem('cafee_clifton_cart_v1');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object') cart = parsed;
+        }
+      } catch (e) {}
+
+      function persistCart() {
+        try {
+          localStorage.setItem('cafee_clifton_cart_v1', JSON.stringify(cart));
+        } catch (e) {}
+      }
+
+      function getCartCount() {
+        return Object.values(cart).reduce((sum, q) => sum + q, 0);
+      }
+
+      function getCartTotal() {
+        return MENU_ITEMS.reduce((sum, item) => sum + (cart[item.id] || 0) * item.price, 0);
+      }
+
+      function showToast(message) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const el = document.createElement('div');
+        el.className = 'pointer-events-auto bg-clifton-choco text-clifton-offwhite text-xs font-bold px-4 py-3 rounded-2xl shadow-xl border border-clifton-orange/40 flex items-center gap-2 transition-all duration-300 translate-y-2 opacity-0';
+        el.innerHTML = '<span class="w-2 h-2 rounded-full bg-clifton-orange shrink-0"></span><span>' + message + '</span>';
+        container.appendChild(el);
+        requestAnimationFrame(() => {
+          el.classList.remove('translate-y-2', 'opacity-0');
+        });
+        setTimeout(() => {
+          el.classList.add('opacity-0', '-translate-y-2');
+          setTimeout(() => el.remove(), 300);
+        }, 2200);
+      }
+
+      function updateQuantity(itemId, delta) {
+        const current = cart[itemId] || 0;
+        const next = Math.max(0, current + delta);
+        if (next === 0) {
+          delete cart[itemId];
+        } else {
+          cart[itemId] = next;
+        }
+        persistCart();
+        renderMenu();
+        renderCart();
+        updateCartBadges(delta > 0);
+        if (delta > 0) {
+          const item = MENU_ITEMS.find(i => i.id === itemId);
+          if (item) showToast('Added ' + item.name + ' to order');
+        }
+      }
+
+      function updateCartBadges(pop) {
+        const count = getCartCount();
+        const total = getCartTotal();
+        const navCount = document.getElementById('nav-cart-count');
+        const mobileBar = document.getElementById('mobile-cart-bar');
+        const mobileCount = document.getElementById('mobile-bar-count');
+        const mobileTotal = document.getElementById('mobile-bar-total');
+
+        if (navCount) {
+          navCount.textContent = String(count);
+          if (pop) {
+            navCount.classList.remove('badge-pop');
+            void navCount.offsetWidth;
+            navCount.classList.add('badge-pop');
+          }
+        }
+        if (mobileCount) mobileCount.textContent = String(count);
+        if (mobileTotal) mobileTotal.textContent = 'Rs. ' + total;
+        if (mobileBar) {
+          if (count > 0) {
+            mobileBar.classList.remove('hidden');
+          } else {
+            mobileBar.classList.add('hidden');
+          }
+        }
+      }
+
+      function renderActionControl(item, isDark) {
+        const qty = cart[item.id] || 0;
+        if (qty === 0) {
+          const btnClass = isDark
+            ? 'bg-clifton-orange hover:bg-clifton-orangeDeep text-white'
+            : 'bg-clifton-choco hover:bg-clifton-orange text-white';
+          return '<button type="button" data-action="inc" data-id="' + item.id + '" class="' + btnClass + ' inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-extrabold transition-colors min-h-[42px]">' +
+            '<i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Add</span></button>';
+        }
+        const wrapClass = isDark
+          ? 'bg-clifton-offwhite/15 border border-clifton-orange/40 text-white'
+          : 'bg-clifton-cream border border-clifton-orange/35 text-clifton-choco';
+        return '<div class="' + wrapClass + ' inline-flex items-center gap-2 rounded-full p-1 min-h-[42px]">' +
+          '<button type="button" data-action="dec" data-id="' + item.id + '" aria-label="Decrease quantity" class="w-8 h-8 rounded-full bg-clifton-choco/15 hover:bg-clifton-orange hover:text-white flex items-center justify-center font-bold transition-colors">&minus;</button>' +
+          '<span class="min-w-[20px] text-center text-xs font-extrabold">' + qty + '</span>' +
+          '<button type="button" data-action="inc" data-id="' + item.id + '" aria-label="Increase quantity" class="w-8 h-8 rounded-full bg-clifton-orange text-white hover:bg-clifton-orangeDeep flex items-center justify-center font-bold transition-colors">+</button>' +
+          '</div>';
+      }
+
+      function renderMenu() {
+        const grid = document.getElementById('editorial-menu-grid');
+        if (!grid) return;
+
+        // Update category tab active styles
+        document.querySelectorAll('.cat-tab').forEach(tab => {
+          const isActive = tab.getAttribute('data-category') === activeCategory;
+          tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          if (isActive) {
+            tab.className = 'cat-tab shrink-0 px-4 md:px-5 py-2.5 rounded-full text-xs md:text-sm font-bold transition-all duration-200 min-h-[44px] bg-clifton-choco text-clifton-offwhite shadow-md';
+          } else {
+            tab.className = 'cat-tab shrink-0 px-4 md:px-5 py-2.5 rounded-full text-xs md:text-sm font-bold transition-all duration-200 min-h-[44px] bg-clifton-offwhite text-clifton-choco/80 hover:text-clifton-orange border border-clifton-choco/12';
+          }
+        });
+
+        const filtered = activeCategory === 'all'
+          ? MENU_ITEMS
+          : MENU_ITEMS.filter(item => item.category === activeCategory);
+
+        grid.innerHTML = filtered.map((item, idx) => {
+          const isDark = item.layout === 'featured-dark';
+          let colSpan = 'md:col-span-6 lg:col-span-4';
+          if (activeCategory === 'all') {
+            if (item.layout === 'featured-dark') colSpan = 'md:col-span-7 lg:col-span-7';
+            else if (item.layout === 'featured-arch') colSpan = 'md:col-span-5 lg:col-span-5';
+            else if (item.layout === 'editorial-wide') colSpan = 'md:col-span-6 lg:col-span-6';
+            else if (item.layout === 'editorial-standard') colSpan = 'md:col-span-6 lg:col-span-6';
+            else colSpan = 'md:col-span-4 lg:col-span-4';
+          } else {
+            colSpan = idx === 0 && filtered.length > 2 ? 'md:col-span-7' : (idx === 1 && filtered.length > 2 ? 'md:col-span-5' : 'md:col-span-6');
+          }
+
+          const cardTheme = isDark
+            ? 'bg-clifton-choco text-clifton-offwhite border border-clifton-orange/25'
+            : 'bg-clifton-offwhite text-clifton-choco border border-clifton-choco/10';
+
+          const mediaHtml = item.image
+            ? '<div class="' + (item.layout === 'featured-arch' ? 'rounded-t-[140px] rounded-b-2xl' : 'rounded-2xl') + ' overflow-hidden aspect-[16/11] bg-clifton-cream relative">' +
+                '<img src="' + item.image + '" alt="' + item.name + '" class="w-full h-full object-cover" />' +
+                '<span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider ' + (isDark ? 'bg-clifton-orange text-white' : 'bg-clifton-offwhite/95 text-clifton-choco') + '">' + item.badge + '</span>' +
+              '</div>'
+            : '<div class="rounded-2xl aspect-[16/11] bg-gradient-to-br from-clifton-cream to-clifton-sand flex flex-col items-center justify-center relative border border-clifton-choco/8">' +
+                '<span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-clifton-offwhite text-clifton-choco">' + item.badge + '</span>' +
+                '<div class="w-16 h-16 rounded-full bg-clifton-offwhite shadow-sm flex items-center justify-center text-clifton-orange"><i data-lucide="droplets" class="w-8 h-8"></i></div>' +
+                '<span class="mt-2.5 text-xs font-extrabold uppercase tracking-[0.18em] text-clifton-muted">Chilled Bottle</span>' +
+              '</div>';
+
+          const mobileThumb = item.image
+            ? '<img src="' + item.image + '" alt="' + item.name + '" class="w-24 h-24 rounded-2xl object-cover shrink-0" />'
+            : '<div class="w-24 h-24 rounded-2xl bg-clifton-cream flex flex-col items-center justify-center text-clifton-orange shrink-0"><i data-lucide="droplets" class="w-6 h-6"></i><span class="text-[9px] font-extrabold mt-1 uppercase">Chilled</span></div>';
+
+          const mobileRow = '<div class="md:hidden flex items-center gap-3.5 bg-clifton-offwhite text-clifton-choco rounded-2xl p-3 border border-clifton-choco/10 shadow-sm">' +
+              mobileThumb +
+              '<div class="flex-1 min-w-0">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<span class="text-[10px] font-bold uppercase tracking-wider text-clifton-orange">' + item.badge + '</span>' +
+                '</div>' +
+                '<h3 class="font-bold text-[15px] text-clifton-choco leading-snug mt-0.5">' + item.name + '</h3>' +
+                '<p class="text-[12px] text-clifton-muted mt-0.5 line-clamp-1">' + item.description + '</p>' +
+                '<div class="mt-2.5 flex items-center justify-between gap-2">' +
+                  '<span class="font-extrabold text-[15px] text-clifton-choco">Rs. ' + item.price + (item.unit ? '<span class="text-[11px] font-medium text-clifton-muted"> /pc</span>' : '') + '</span>' +
+                  renderActionControl(item, false) +
+                '</div>' +
+              '</div>' +
+            '</div>';
+
+          const desktopCard = '<div class="hidden md:flex flex-col justify-between gap-5 h-full">' +
+            '<div>' +
+              mediaHtml +
+              '<div class="mt-5 flex items-start justify-between gap-3">' +
+                '<h3 class="font-serif font-bold text-xl lg:text-2xl leading-snug">' + item.name + '</h3>' +
+                '<div class="text-right shrink-0">' +
+                  '<span class="font-display font-extrabold text-lg lg:text-xl text-clifton-orange">Rs. ' + item.price + '</span>' +
+                  (item.unit ? '<span class="block text-[10px] font-bold uppercase tracking-wider ' + (isDark ? 'text-clifton-cream/65' : 'text-clifton-muted') + '">' + item.unit + '</span>' : '') +
+                '</div>' +
+              '</div>' +
+              '<p class="mt-2 text-sm leading-relaxed ' + (isDark ? 'text-clifton-cream/75' : 'text-clifton-muted') + '">' + item.description + '</p>' +
+            '</div>' +
+            '<div class="flex items-center justify-between pt-3 border-t ' + (isDark ? 'border-white/10' : 'border-clifton-choco/10') + '">' +
+              '<span class="text-[11px] font-bold uppercase tracking-widest ' + (isDark ? 'text-clifton-cream/55' : 'text-clifton-muted/80') + '">Freshly Prepared</span>' +
+              renderActionControl(item, isDark) +
+            '</div>' +
+          '</div>';
+
+          return '<article style="animation-delay:' + (idx * 55) + 'ms" class="menu-item-enter md:dish-card ' + colSpan + ' md:p-6 md:rounded-[30px] md:shadow-sm ' + (isDark ? 'md:bg-clifton-choco md:text-clifton-offwhite md:border md:border-clifton-orange/25' : 'md:bg-clifton-offwhite md:text-clifton-choco md:border md:border-clifton-choco/10') + '">' +
+            mobileRow + desktopCard +
+          '</article>';
+        }).join('');
+
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function renderCart() {
+        const listEl = document.getElementById('cart-items-list');
+        const subtotalEl = document.getElementById('cart-subtotal');
+        if (!listEl || !subtotalEl) return;
+
+        const entries = Object.entries(cart)
+          .map(([id, qty]) => ({ item: MENU_ITEMS.find(i => i.id === id), qty }))
+          .filter(entry => entry.item && entry.qty > 0);
+
+        if (entries.length === 0) {
+          listEl.innerHTML = '<div class="text-center py-8 px-4 rounded-2xl bg-clifton-cream/70 border border-dashed border-clifton-choco/20">' +
+            '<p class="font-serif font-bold text-lg text-clifton-choco">Your plate is empty</p>' +
+            '<p class="text-xs text-clifton-muted mt-1">Add Bun Kababs, Kachoris, or Drinks from the menu to place your order.</p>' +
+          '</div>';
+        } else {
+          listEl.innerHTML = entries.map(({ item, qty }) => {
+            const thumb = item.image
+              ? '<img src="' + item.image + '" alt="' + item.name + '" class="w-14 h-14 rounded-xl object-cover shrink-0" />'
+              : '<div class="w-14 h-14 rounded-xl bg-clifton-cream flex items-center justify-center text-clifton-orange shrink-0"><i data-lucide="droplets" class="w-5 h-5"></i></div>';
+            return '<div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white border border-clifton-choco/10">' +
+              '<div class="flex items-center gap-3 min-w-0">' +
+                thumb +
+                '<div class="min-w-0">' +
+                  '<p class="font-bold text-sm text-clifton-choco truncate">' + item.name + '</p>' +
+                  '<p class="text-xs font-extrabold text-clifton-orange">Rs. ' + (item.price * qty) + ' <span class="text-clifton-muted font-medium">(Rs. ' + item.price + ' &times; ' + qty + ')</span></p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex items-center gap-1.5 shrink-0">' +
+                '<button type="button" data-cart-action="dec" data-id="' + item.id + '" aria-label="Remove one" class="w-8 h-8 rounded-full bg-clifton-cream hover:bg-clifton-choco hover:text-white font-bold text-sm transition-colors">&minus;</button>' +
+                '<span class="w-5 text-center text-xs font-extrabold">' + qty + '</span>' +
+                '<button type="button" data-cart-action="inc" data-id="' + item.id + '" aria-label="Add one" class="w-8 h-8 rounded-full bg-clifton-orange text-white hover:bg-clifton-orangeDeep font-bold text-sm transition-colors">+</button>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+
+        subtotalEl.textContent = 'Rs. ' + getCartTotal();
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function setOrderMode(mode) {
+        orderMode = mode === 'delivery' ? 'delivery' : 'dine-in';
+        const tabDineIn = document.getElementById('tab-dine-in');
+        const tabDelivery = document.getElementById('tab-delivery');
+        const dineInForm = document.getElementById('dinein-form');
+        const deliveryForm = document.getElementById('delivery-form');
+
+        if (orderMode === 'dine-in') {
+          if (tabDineIn) tabDineIn.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all duration-200 flex items-center justify-center gap-1.5 min-h-[42px] bg-clifton-choco text-white shadow-sm';
+          if (tabDelivery) tabDelivery.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all duration-200 flex items-center justify-center gap-1.5 min-h-[42px] text-clifton-choco/75 hover:text-clifton-orange';
+          if (dineInForm) dineInForm.classList.remove('hidden');
+          if (deliveryForm) deliveryForm.classList.add('hidden');
+        } else {
+          if (tabDelivery) tabDelivery.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all duration-200 flex items-center justify-center gap-1.5 min-h-[42px] bg-clifton-choco text-white shadow-sm';
+          if (tabDineIn) tabDineIn.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all duration-200 flex items-center justify-center gap-1.5 min-h-[42px] text-clifton-choco/75 hover:text-clifton-orange';
+          if (deliveryForm) deliveryForm.classList.remove('hidden');
+          if (dineInForm) dineInForm.classList.add('hidden');
+        }
+
+        document.querySelectorAll('.mode-pill').forEach(pill => {
+          const isMatch = pill.getAttribute('data-mode-switch') === orderMode;
+          if (isMatch) {
+            pill.classList.add('bg-clifton-orange', 'text-white');
+            pill.classList.remove('text-clifton-choco');
+          } else {
+            pill.classList.remove('bg-clifton-orange', 'text-white');
+            pill.classList.add('text-clifton-choco');
+          }
+        });
+      }
+
+      function openCart(preferredMode) {
+        if (preferredMode) setOrderMode(preferredMode);
+        renderCart();
+        document.getElementById('cart-backdrop').classList.add('open');
+        document.getElementById('cart-drawer').classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCart() {
+        document.getElementById('cart-backdrop').classList.remove('open');
+        document.getElementById('cart-drawer').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function openOrderModal(title, subtitle, summaryRows) {
+        const modal = document.getElementById('order-modal');
+        document.getElementById('order-modal-title').textContent = title;
+        document.getElementById('order-modal-subtitle').textContent = subtitle;
+        document.getElementById('order-modal-summary').innerHTML = summaryRows.map(row =>
+          '<div class="flex items-start justify-between gap-3"><span class="text-clifton-muted font-semibold">' + row[0] + '</span><span class="font-bold text-clifton-choco text-right">' + row[1] + '</span></div>'
+        ).join('');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeOrderModal() {
+        const modal = document.getElementById('order-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function getCartLinesText() {
+        return Object.entries(cart)
+          .map(([id, qty]) => {
+            const item = MENU_ITEMS.find(i => i.id === id);
+            return item ? (qty + 'x ' + item.name + ' (Rs. ' + (item.price * qty) + ')') : '';
+          })
+          .filter(Boolean);
+      }
+
+      // Event Wiring
+      document.getElementById('open-cart-btn').addEventListener('click', () => openCart());
+      document.getElementById('mobile-open-cart-btn').addEventListener('click', () => openCart());
+      document.getElementById('footer-cart-btn').addEventListener('click', () => openCart());
+      document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+      document.getElementById('cart-backdrop').addEventListener('click', closeCart);
+      document.getElementById('hero-dinein-btn').addEventListener('click', openQrModal);
+
+      document.getElementById('tab-dine-in').addEventListener('click', () => setOrderMode('dine-in'));
+      document.getElementById('tab-delivery').addEventListener('click', () => setOrderMode('delivery'));
+
+      document.querySelectorAll('[data-mode-switch]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setOrderMode(btn.getAttribute('data-mode-switch'));
+          showToast('Order mode switched to ' + (orderMode === 'dine-in' ? 'Dine-In (Token)' : 'Home Delivery'));
+        });
+      });
+
+      document.querySelectorAll('[data-open-mode]').forEach(btn => {
+        btn.addEventListener('click', () => openCart(btn.getAttribute('data-open-mode')));
+      });
+
+      // Mobile navigation toggle
+      const mobileToggle = document.getElementById('mobile-nav-toggle');
+      const mobilePanel = document.getElementById('mobile-nav-panel');
+      mobileToggle.addEventListener('click', () => mobilePanel.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobilePanel.classList.add('hidden'));
+      });
+
+      // Horizontal Showcase Controls
+      const rail = document.getElementById('showcase-rail');
+      document.getElementById('showcase-prev').addEventListener('click', () => {
+        rail.scrollBy({ left: -380, behavior: 'smooth' });
+      });
+      document.getElementById('showcase-next').addEventListener('click', () => {
+        rail.scrollBy({ left: 380, behavior: 'smooth' });
+      });
+      document.querySelectorAll('[data-quick-add]').forEach(btn => {
+        btn.addEventListener('click', () => updateQuantity(btn.getAttribute('data-quick-add'), 1));
+      });
+
+      // Category Filter Tabs
+      document.querySelectorAll('.cat-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          activeCategory = tab.getAttribute('data-category');
+          renderMenu();
+        });
+      });
+
+      // Delegated Menu Grid & Cart Drawer Quantity Controls
+      document.getElementById('editorial-menu-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-id');
+        updateQuantity(id, btn.getAttribute('data-action') === 'inc' ? 1 : -1);
+      });
+
+      document.getElementById('cart-items-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cart-action]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-id');
+        updateQuantity(id, btn.getAttribute('data-cart-action') === 'inc' ? 1 : -1);
+      });
+
+      // Dine-In Submit (Strict Token Number Validation — No Table Number, No Random Token)
+      document.getElementById('dinein-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('dinein-error');
+        const tokenInput = document.getElementById('dinein-token');
+        const tokenVal = tokenInput.value.trim();
+
+        if (getCartCount() === 0) {
+          errEl.textContent = 'Please add at least one menu item before submitting.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (!tokenVal) {
+          errEl.textContent = 'Please enter the exact Token Number provided by the restaurant counter.';
+          errEl.classList.remove('hidden');
+          tokenInput.focus();
+          return;
+        }
+        errEl.classList.add('hidden');
+
+        const itemsPayload = Object.entries(cart)
+          .map(([id, qty]) => {
+            const it = MENU_ITEMS.find(m => m.id === id);
+            return it ? { id: it.id, name: it.name, price: it.price, qty: qty } : null;
+          })
+          .filter(Boolean);
+        const orderCode = 'CC-' + Date.now().toString().slice(-5);
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        if (submitBtn) { submitBtn.disabled = true; }
+        (async () => {
+          let dbSaved = false;
+          let dbErrMsg = '';
+          try {
+            if (window.CliftonDB && typeof window.CliftonDB.createOrder === 'function') {
+              await window.CliftonDB.createOrder({
+                order_code: orderCode,
+                mode: 'dine-in',
+                token_or_table: tokenVal,
+                customer_name: null,
+                phone: null,
+                address: null,
+                items: itemsPayload,
+                total: getCartTotal(),
+                status: 'pending'
+              });
+              dbSaved = true;
+            }
+          } catch (err) {
+            dbErrMsg = err && err.message ? err.message : 'Supabase sync error';
+          } finally {
+            if (submitBtn) { submitBtn.disabled = false; }
+          }
+          openOrderModal(
+            dbSaved ? 'Dine-In Order Sent to Kitchen!' : 'Dine-In Order Ready (Check Sync)',
+            dbSaved
+              ? 'Order saved to Supabase & Kitchen Dashboard. Code: ' + orderCode
+              : 'Preview ready (Supabase note: ' + (dbErrMsg || 'client not ready') + ').',
+            [
+              ['Order Code', orderCode],
+              ['Order Type', 'Dine-In (Kitchen Direct)'],
+              ['Counter Token #', tokenVal],
+              ['Items', getCartLinesText().join(', ')],
+              ['Total Payable', 'Rs. ' + getCartTotal()]
+            ]
+          );
+        })();
+      });
+
+      // Home Delivery Submit
+      document.getElementById('delivery-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('delivery-error');
+        const name = document.getElementById('delivery-name').value.trim();
+        const phone = document.getElementById('delivery-phone').value.trim();
+        const address = document.getElementById('delivery-address').value.trim();
+
+        if (getCartCount() === 0) {
+          errEl.textContent = 'Please add at least one item to your cart first.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (!name || !phone || !address) {
+          errEl.textContent = 'Please enter your Name, Phone Number, and Lahore Delivery Address.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+
+        const itemsPayload = Object.entries(cart)
+          .map(([id, qty]) => {
+            const it = MENU_ITEMS.find(m => m.id === id);
+            return it ? { id: it.id, name: it.name, price: it.price, qty: qty } : null;
+          })
+          .filter(Boolean);
+        const orderCode = 'CC-' + Date.now().toString().slice(-5);
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        if (submitBtn) { submitBtn.disabled = true; }
+        (async () => {
+          let dbSaved = false;
+          let dbErrMsg = '';
+          try {
+            if (window.CliftonDB && typeof window.CliftonDB.createOrder === 'function') {
+              await window.CliftonDB.createOrder({
+                order_code: orderCode,
+                mode: 'delivery',
+                token_or_table: null,
+                customer_name: name,
+                phone: phone,
+                address: address,
+                items: itemsPayload,
+                total: getCartTotal(),
+                status: 'pending'
+              });
+              dbSaved = true;
+            }
+          } catch (err) {
+            dbErrMsg = err && err.message ? err.message : 'Supabase sync error';
+          } finally {
+            if (submitBtn) { submitBtn.disabled = false; }
+          }
+          openOrderModal(
+            dbSaved ? 'Home Delivery Order Sent!' : 'Home Delivery Order Ready (Check Sync)',
+            dbSaved
+              ? 'Order saved to Supabase & Kitchen Dashboard. Code: ' + orderCode
+              : 'Preview ready (Supabase note: ' + (dbErrMsg || 'client not ready') + ').',
+            [
+              ['Order Code', orderCode],
+              ['Order Type', 'Home Delivery'],
+              ['Customer', name + ' (' + phone + ')'],
+              ['Address', address],
+              ['Items', getCartLinesText().join(', ')],
+              ['Total Payable', 'Rs. ' + getCartTotal()]
+            ]
+          );
+        })();
+      });
+
+      // Optional WhatsApp Ordering (Strictly Home Delivery ONLY)
+      document.getElementById('whatsapp-delivery-btn').addEventListener('click', () => {
+        const errEl = document.getElementById('delivery-error');
+        const name = document.getElementById('delivery-name').value.trim();
+        const phone = document.getElementById('delivery-phone').value.trim();
+        const address = document.getElementById('delivery-address').value.trim();
+
+        if (getCartCount() === 0) {
+          errEl.textContent = 'Please add items to your cart before ordering on WhatsApp.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (!name || !phone || !address) {
+          errEl.textContent = 'Please fill in your Name, Phone, and Delivery Address for WhatsApp delivery.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+
+        const text = [
+          'Assalam o Alaikum Cafee Clifton! (Home Delivery Order)',
+          '',
+          'Items:',
+          ...getCartLinesText().map(line => '- ' + line),
+          '',
+          'Total: Rs. ' + getCartTotal(),
+          'Name: ' + name,
+          'Phone: ' + phone,
+          'Address: ' + address
+        ].join('\n');
+
+        window.open('https://wa.me/923016376555?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+      });
+
+      // Order Modal Controls
+      document.getElementById('order-modal-done').addEventListener('click', () => {
+        cart = {};
+        persistCart();
+        document.getElementById('dinein-form').reset();
+        document.getElementById('delivery-form').reset();
+        renderMenu();
+        renderCart();
+        updateCartBadges(false);
+        closeOrderModal();
+        closeCart();
+        showToast('Cart cleared — ready for next order');
+      });
+      document.getElementById('order-modal-keep').addEventListener('click', closeOrderModal);
+
+      // Original Counter Menu Card Modal
+      const menuCardModal = document.getElementById('menu-card-modal');
+      document.getElementById('open-original-menu-btn').addEventListener('click', () => {
+        menuCardModal.classList.remove('hidden');
+        menuCardModal.classList.add('flex');
+      });
+      document.getElementById('close-menu-card-modal').addEventListener('click', () => {
+        menuCardModal.classList.add('hidden');
+        menuCardModal.classList.remove('flex');
+      });
+      menuCardModal.addEventListener('click', (e) => {
+        if (e.target === menuCardModal) {
+          menuCardModal.classList.add('hidden');
+          menuCardModal.classList.remove('flex');
+        }
+      });
+
+      // Keyboard Escape closes modals/drawer
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeOrderModal();
+          menuCardModal.classList.add('hidden');
+          menuCardModal.classList.remove('flex');
+          closeCart();
+        }
+      });
+
+      // Scroll Progress + Subtle GPU Parallax (respects reduced motion)
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const progressBar = document.getElementById('scroll-progress');
+      const parallaxEls = document.querySelectorAll('[data-parallax]');
+      let ticking = false;
+
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const scrollTop = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          if (progressBar && docHeight > 0) {
+            progressBar.style.width = Math.min(100, (scrollTop / docHeight) * 100) + '%';
+          }
+          if (!prefersReduced && window.innerWidth >= 1024 && scrollTop < 900) {
+            parallaxEls.forEach(el => {
+              const speed = parseFloat(el.getAttribute('data-parallax') || '0');
+              el.style.transform = 'translate3d(0, ' + Math.round(scrollTop * speed) + 'px, 0)';
+            });
+          }
+          ticking = false;
+        });
+      }, { passive: true });
+
+      // Scroll-Triggered Reveals
+      const revealEls = document.querySelectorAll('.reveal, .reveal-scale');
+      if (!prefersReduced && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => io.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      }
+
+      // QR Code Scanner Logic (Live Camera + BarcodeDetector + Image Upload + Manual Token)
+      const qrModal = document.getElementById('qr-scanner-modal');
+      const qrVideo = document.getElementById('qr-video');
+      const qrPlaceholder = document.getElementById('qr-placeholder');
+      const qrStatusText = document.getElementById('qr-status-text');
+      const qrManualInput = document.getElementById('qr-manual-token');
+      let qrStream = null;
+      let qrScanTimer = null;
+
+      function stopQrCamera() {
+        if (qrScanTimer) {
+          clearInterval(qrScanTimer);
+          qrScanTimer = null;
+        }
+        if (qrStream) {
+          qrStream.getTracks().forEach(track => track.stop());
+          qrStream = null;
+        }
+        if (qrVideo) {
+          qrVideo.srcObject = null;
+          qrVideo.classList.add('hidden');
+        }
+        if (qrPlaceholder) qrPlaceholder.classList.remove('hidden');
+      }
+
+      function handleScannedQrValue(rawValue) {
+        const cleaned = String(rawValue || '').trim();
+        stopQrCamera();
+        closeQrModal();
+        const tokenMatch = cleaned.match(/(?:token[=:\s#-]*)([A-Za-z0-9-]+)/i) || (/^\d{1,6}$/.test(cleaned) ? [cleaned, cleaned] : null);
+        openCart('dine-in');
+        const tokenField = document.getElementById('dinein-token');
+        if (tokenMatch && tokenMatch[1]) {
+          tokenField.value = tokenMatch[1];
+          showToast('QR scanned — Counter Token #' + tokenMatch[1] + ' applied');
+        } else {
+          showToast('QR scanned — enter your counter Token Number to submit');
+          setTimeout(() => tokenField.focus(), 200);
+        }
+      }
+
+      function openQrModal() {
+        qrModal.classList.remove('hidden');
+        qrModal.classList.add('flex');
+        if (qrStatusText) qrStatusText.textContent = 'Tap "Start Camera" to scan the Dine-In QR code at Cafee Clifton.';
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function closeQrModal() {
+        stopQrCamera();
+        qrModal.classList.add('hidden');
+        qrModal.classList.remove('flex');
+      }
+
+      async function startQrCamera() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          qrStatusText.textContent = 'Camera access is not available in this browser. Upload a QR photo or enter your counter Token Number below.';
+          return;
+        }
+        try {
+          stopQrCamera();
+          qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+          qrVideo.srcObject = qrStream;
+          await qrVideo.play();
+          qrPlaceholder.classList.add('hidden');
+          qrVideo.classList.remove('hidden');
+
+          if ('BarcodeDetector' in window) {
+            const detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+            qrScanTimer = setInterval(async () => {
+              if (!qrVideo || qrVideo.readyState < 2) return;
+              try {
+                const codes = await detector.detect(qrVideo);
+                if (codes && codes.length > 0 && codes[0].rawValue) {
+                  handleScannedQrValue(codes[0].rawValue);
+                }
+              } catch (err) {}
+            }, 450);
+          } else {
+            showToast('Camera active — enter your counter Token Number below if auto-scan is unsupported');
+          }
+        } catch (err) {
+          qrStatusText.textContent = 'Camera permission denied or unavailable here. Upload a QR photo or enter your counter Token Number below.';
+        }
+      }
+
+      document.getElementById('header-qr-btn').addEventListener('click', openQrModal);
+      document.getElementById('mobile-hero-qr-btn').addEventListener('click', openQrModal);
+      document.getElementById('mobile-dock-qr-btn').addEventListener('click', openQrModal);
+      document.getElementById('cart-open-qr-btn').addEventListener('click', () => { closeCart(); openQrModal(); });
+      document.getElementById('mobile-dock-cart-btn').addEventListener('click', () => openCart());
+      document.getElementById('close-qr-modal-btn').addEventListener('click', closeQrModal);
+      document.getElementById('start-camera-btn').addEventListener('click', startQrCamera);
+
+      qrModal.addEventListener('click', (e) => {
+        if (e.target === qrModal) closeQrModal();
+      });
+
+      document.getElementById('qr-file-input').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if ('BarcodeDetector' in window && 'createImageBitmap' in window) {
+          try {
+            const bitmap = await createImageBitmap(file);
+            const detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+            const codes = await detector.detect(bitmap);
+            if (codes && codes.length > 0 && codes[0].rawValue) {
+              handleScannedQrValue(codes[0].rawValue);
+              return;
+            }
+          } catch (err) {}
+        }
+        qrStatusText.textContent = 'QR image selected — enter the counter Token Number printed on your slip below.';
+        showToast('Enter your counter Token Number below');
+      });
+
+      document.getElementById('qr-apply-token-btn').addEventListener('click', () => {
+        const val = qrManualInput.value.trim();
+        if (!val) {
+          showToast('Please enter your restaurant Token Number first');
+          qrManualInput.focus();
+          return;
+        }
+        qrManualInput.value = '';
+        handleScannedQrValue('TOKEN:' + val);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeQrModal();
+      });
+
+      // Smooth anchor navigation (works on both desktop window and mobile preview container)
+      document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (!href || href === '#') return;
+          const target = document.querySelector(href);
+          if (!target) return;
+          e.preventDefault();
+          const container = document.querySelector('.phone-screen');
+          if (container) {
+            if (href === '#top') {
+              container.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+              const offset = target.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop - 60;
+              container.scrollTo({ top: Math.max(0, offset), behavior: 'smooth' });
+            }
+          } else {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // Dynamic Copyright Year & Initial Render
+      const yearEl = document.getElementById('copyright-year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+
+      // Sync additional/updated menu items from Supabase (Admin Dashboard -> Live Menu)
+      async function syncMenuFromSupabase() {
+        try {
+          if (!window.CliftonDB || typeof window.CliftonDB.getMenu !== 'function') return;
+          const dbItems = await window.CliftonDB.getMenu();
+          if (!Array.isArray(dbItems) || dbItems.length === 0) return;
+          const existingByName = new Map(MENU_ITEMS.map(i => [i.name.toLowerCase(), i]));
+          const mapped = dbItems
+            .filter(i => i && i.available !== false && i.name && i.price != null)
+            .map(i => {
+              const match = existingByName.get(String(i.name).toLowerCase());
+              const rawCat = String(i.category || 'bun-kababs').toLowerCase().trim();
+              const cat = ['bun-kababs', 'kachori-sides', 'drinks'].includes(rawCat) ? rawCat : 'bun-kababs';
+              return {
+                id: match ? match.id : ('db-' + String(i.id || i.name).toLowerCase().replace(/[^a-z0-9]+/g, '-')),
+                name: i.name,
+                price: Number(i.price),
+                unit: match ? match.unit : '',
+                category: cat,
+                badge: match ? match.badge : 'Freshly Added',
+                description: i.description || (match ? match.description : 'Freshly prepared at Cafee Clifton, Gulberg II.'),
+                image: i.image_url || (match ? match.image : ''),
+                layout: match ? match.layout : 'editorial-standard'
+              };
+            });
+          if (mapped.length > 0) {
+            MENU_ITEMS = mapped;
+            renderMenu();
+            renderCart();
+            updateCartBadges(false);
+          }
+        } catch (err) {
+          console.warn('Supabase menu sync skipped (using default menu):', err);
+        }
+      }
+
+      setOrderMode('dine-in');
+      renderMenu();
+      renderCart();
+      updateCartBadges(false);
+      syncMenuFromSupabase();
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
